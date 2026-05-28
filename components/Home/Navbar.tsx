@@ -30,7 +30,7 @@ const Page = () => {
   ];
 
   return (
-    <div>
+    <section>
       {/* Navbar */}
       <nav className="w-full border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -145,7 +145,7 @@ const Page = () => {
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden px-6 pb-6 flex flex-col gap-5 text-lg">
+          <div className="md:hidden h-full absolute top-20 left-0 w-full bg-[#0f1724] px-6 py-6 flex flex-col gap-5 text-lg z-50 border-t border-white/10 shadow-lg">
             {manus.map((manu, index) => (
               <Link
                 key={index}
@@ -163,7 +163,7 @@ const Page = () => {
           </div>
         )}
       </nav>
-    </div>
+    </section>
   );
 };
 
