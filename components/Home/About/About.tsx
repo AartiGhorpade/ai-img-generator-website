@@ -26,7 +26,7 @@ const About = () => {
             excepturi aspernatur obcaecati?
           </p>
 
-          <Buttons name="About Us" />
+          <Buttons name="About Us" onClick={() => alert("About Page is in the process")} />
         </div>
       </div>
     </section>
