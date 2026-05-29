@@ -1,16 +1,26 @@
 "use client";
 
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { errorToast, successToast } from "../Helper/Toast";
 import { Loader } from "lucide-react";
+import Buttons from "../Helper/Buttons";
 
 export default function Hero() {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [image, setImage] = useState("");
+  const [recents, setRecents] = useState<string[]>([]);
+  useEffect(() => {
+    const storedRecents = localStorage.getItem("recents");
+
+    if (storedRecents) {
+      setRecents(JSON.parse(storedRecents));
+    }
+  }, []);
 
   const handleImageGeneration = async () => {
+    if (!prompt.trim()) return;
     setImage("");
     setLoading(true);
     const options = {
@@ -31,9 +41,19 @@ export default function Hero() {
 
     try {
       const response = await axios.request(options);
-      setImage(response?.data?.final_result[0]?.origin);
-      console.log(response?.data);
+      const generatedImage = response?.data?.final_result[0]?.origin;
+
+      setImage(generatedImage);
       successToast("Image Generated Successfully 🎉");
+      setRecents((prev) => [generatedImage, ...prev]);
+
+      // Update recents
+      const updatedRecents = [generatedImage, ...recents];
+
+      setRecents(updatedRecents);
+
+      // Save to localStorage
+      localStorage.setItem("recents", JSON.stringify(updatedRecents));
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         errorToast(
@@ -58,20 +78,20 @@ export default function Hero() {
   };
 
   return (
-    <section className="text-slate-100 py-20 px-6 sm:py-28">
+    <section className="text-slate-100 py-20 px-6 sm:py-28 mt-20">
       <div className="mx-auto max-w-6xl text-center">
         <h1 className="font-extrabold tracking-tight leading-tight sm:leading-[1.02] md:leading-[1.02] text-4xl sm:text-6xl md:text-7xl">
           <span className="block lg:w-[90%] xl:w-full">
-            Create wonderful Images with
+            Unleash Your Creativity with
           </span>
-          <span className="md:mt-8 block bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-cyan-400 to-emerald-400">
+          <span className="md:mt-8 block bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-violet-400 to-purple-400">
             Artificial Intelligence
           </span>
         </h1>
 
-        {/* <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-          Get started with our AI-powered image generator tools
-        </p> */}
+        <p className="mt-4 text-sm sm:text-base text-slate-300 mx-auto font-bold">
+          This is Dummy Website for AI Image Generation. It is built using Next.js and Tailwind CSS. 
+        </p>
 
         <div className="mt-10">
           <form
@@ -90,7 +110,7 @@ export default function Hero() {
               />
 
               <button
-                type="button"
+                type="submit"
                 className="cursor-pointer absolute top-1/2 right-2 sm:right-3.5 -translate-y-1/2 rounded-md bg-black/70 text-white px-8 py-2 text-sm sm:text-base font-medium shadow"
               >
                 Generate
@@ -130,12 +150,7 @@ export default function Hero() {
                 className="max-w-full md:h-[500px] rounded-lg shadow-lg"
                 // loading="lazy"
               />
-              <button
-                className="my-4 px-4 py-2 rounded-sm text-black font-bold cursor-pointer bg-gradient-to-r from-amber-300 via-cyan-400 to-emerald-400"
-                onClick={handleDownload}
-              >
-                Download
-              </button>
+              <Buttons name="Download" onClick={handleDownload} />
             </div>
           )}
         </div>

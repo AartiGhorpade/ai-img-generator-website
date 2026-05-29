@@ -13,26 +13,26 @@ const Page = () => {
     },
     {
       name: "Image",
-      link: "/image",
+      link: "/",
     },
     {
       name: "Blog",
-      link: "/blog",
+      link: "/",
     },
     {
       name: "Shop",
-      link: "/shop",
+      link: "/",
     },
     {
       name: "Contact",
-      link: "/contact",
+      link: "/",
     },
   ];
 
   return (
     <section>
       {/* Navbar */}
-      <nav className="w-full border-b border-white/10">
+      <nav className="w-full bg-[#081224] border-b border-white/10 fixed top-0 left-0 z-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
